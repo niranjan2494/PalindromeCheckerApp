@@ -1,28 +1,24 @@
+import java.util.Stack;
+
 public class Palindrome {
 
     public static void main(String[] args) {
 
-        String text = "madam";
+        String text = "radar";
 
-        char[] characters = text.toCharArray();
+        Stack<Character> stack = new Stack<>();
 
-        int start = 0;
-        int end = characters.length - 1;
-
-        boolean isPalindrome = true;
-
-        while (start < end) {
-
-            if (characters[start] != characters[end]) {
-                isPalindrome = false;
-                break;
-            }
-
-            start++;
-            end--;
+        for (int i = 0; i < text.length(); i++) {
+            stack.push(text.charAt(i));
         }
 
-        if (isPalindrome) {
+        String reversed = "";
+
+        while (!stack.isEmpty()) {
+            reversed = reversed + stack.pop();
+        }
+
+        if (text.equals(reversed)) {
             System.out.println("The string \"" + text + "\" is a palindrome.");
         } else {
             System.out.println("The string \"" + text + "\" is not a palindrome.");
